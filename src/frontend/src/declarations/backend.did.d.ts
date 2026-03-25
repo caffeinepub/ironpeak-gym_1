@@ -15,6 +15,14 @@ export interface ContactInfo {
   'address' : string,
   'phone' : string,
 }
+export interface SiteConfig {
+  'tagline' : string,
+  'gameTitle' : string,
+  'twitterUrl' : string,
+  'copyrightName' : string,
+  'discordUrl' : string,
+  'youtubeUrl' : string,
+}
 export interface Submission {
   'language' : string,
   'address' : string,
@@ -26,7 +34,9 @@ export interface _SERVICE {
   'deleteSubmission' : ActorMethod<[bigint], boolean>,
   'getAllSubmissions' : ActorMethod<[], Array<Submission>>,
   'getContactInfo' : ActorMethod<[], ContactInfo>,
+  'getSiteConfig' : ActorMethod<[], SiteConfig>,
   'setContactInfo' : ActorMethod<[ContactInfo], undefined>,
+  'setSiteConfig' : ActorMethod<[SiteConfig], undefined>,
   'submit' : ActorMethod<[Submission], bigint>,
 }
 export declare const idlService: IDL.ServiceClass;

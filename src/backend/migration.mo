@@ -10,6 +10,15 @@ module {
     language : Text;
   };
 
+  type SiteConfig = {
+    gameTitle : Text;
+    tagline : Text;
+    twitterUrl : Text;
+    discordUrl : Text;
+    youtubeUrl : Text;
+    copyrightName : Text;
+  };
+
   type ContactInfo = {
     address : Text;
     phone : Text;
@@ -19,22 +28,28 @@ module {
   type OldActor = {
     nextId : Nat;
     submissions : Map.Map<Nat, Submission>;
+    contactInfo : ContactInfo;
   };
 
   type NewActor = {
     nextId : Nat;
     submissions : Map.Map<Nat, Submission>;
-    contactInfo : ContactInfo;
+    siteConfig : SiteConfig;
   };
 
   public func run(old : OldActor) : NewActor {
+    let siteConfig : SiteConfig = {
+      gameTitle = "CyberStrike";
+      tagline = "COMING SOON";
+      twitterUrl = "";
+      discordUrl = "";
+      youtubeUrl = "";
+      copyrightName = "tomasbuncic";
+    };
     {
-      old with
-      contactInfo = {
-        address = "";
-        phone = "";
-        email = "";
-      };
+      nextId = old.nextId;
+      submissions = old.submissions;
+      siteConfig;
     };
   };
 };

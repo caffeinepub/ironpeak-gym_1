@@ -101,11 +101,21 @@ export interface ContactInfo {
     address: string;
     phone: string;
 }
+export interface SiteConfig {
+    tagline: string;
+    gameTitle: string;
+    twitterUrl: string;
+    copyrightName: string;
+    discordUrl: string;
+    youtubeUrl: string;
+}
 export interface backendInterface {
     deleteSubmission(id: bigint): Promise<boolean>;
     getAllSubmissions(): Promise<Array<Submission>>;
     getContactInfo(): Promise<ContactInfo>;
+    getSiteConfig(): Promise<SiteConfig>;
     setContactInfo(info: ContactInfo): Promise<void>;
+    setSiteConfig(config: SiteConfig): Promise<void>;
     submit(details: Submission): Promise<bigint>;
 }
 export class Backend implements backendInterface {
@@ -152,6 +162,20 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async getSiteConfig(): Promise<SiteConfig> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getSiteConfig();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getSiteConfig();
+            return result;
+        }
+    }
     async setContactInfo(arg0: ContactInfo): Promise<void> {
         if (this.processError) {
             try {
@@ -163,6 +187,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.setContactInfo(arg0);
+            return result;
+        }
+    }
+    async setSiteConfig(arg0: SiteConfig): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.setSiteConfig(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.setSiteConfig(arg0);
             return result;
         }
     }

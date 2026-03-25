@@ -20,12 +20,22 @@ export const ContactInfo = IDL.Record({
   'address' : IDL.Text,
   'phone' : IDL.Text,
 });
+export const SiteConfig = IDL.Record({
+  'tagline' : IDL.Text,
+  'gameTitle' : IDL.Text,
+  'twitterUrl' : IDL.Text,
+  'copyrightName' : IDL.Text,
+  'discordUrl' : IDL.Text,
+  'youtubeUrl' : IDL.Text,
+});
 
 export const idlService = IDL.Service({
   'deleteSubmission' : IDL.Func([IDL.Nat], [IDL.Bool], []),
   'getAllSubmissions' : IDL.Func([], [IDL.Vec(Submission)], ['query']),
   'getContactInfo' : IDL.Func([], [ContactInfo], ['query']),
+  'getSiteConfig' : IDL.Func([], [SiteConfig], ['query']),
   'setContactInfo' : IDL.Func([ContactInfo], [], []),
+  'setSiteConfig' : IDL.Func([SiteConfig], [], []),
   'submit' : IDL.Func([Submission], [IDL.Nat], []),
 });
 
@@ -44,12 +54,22 @@ export const idlFactory = ({ IDL }) => {
     'address' : IDL.Text,
     'phone' : IDL.Text,
   });
+  const SiteConfig = IDL.Record({
+    'tagline' : IDL.Text,
+    'gameTitle' : IDL.Text,
+    'twitterUrl' : IDL.Text,
+    'copyrightName' : IDL.Text,
+    'discordUrl' : IDL.Text,
+    'youtubeUrl' : IDL.Text,
+  });
   
   return IDL.Service({
     'deleteSubmission' : IDL.Func([IDL.Nat], [IDL.Bool], []),
     'getAllSubmissions' : IDL.Func([], [IDL.Vec(Submission)], ['query']),
     'getContactInfo' : IDL.Func([], [ContactInfo], ['query']),
+    'getSiteConfig' : IDL.Func([], [SiteConfig], ['query']),
     'setContactInfo' : IDL.Func([ContactInfo], [], []),
+    'setSiteConfig' : IDL.Func([SiteConfig], [], []),
     'submit' : IDL.Func([Submission], [IDL.Nat], []),
   });
 };
